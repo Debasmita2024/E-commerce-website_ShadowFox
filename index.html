@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase — Products</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <span class="logo">ShopEase</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="btn ghost" aria-label="Toggle dark mode">🌗</button>
+      <a class="btn primary" href="checkout.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <!-- Controls -->
+    <aside class="sidebar card">
+      <h2 class="card-title">Filters</h2>
+
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="text" placeholder="Search products..."/>
+      </div>
+
+      <div class="field">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="all">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Fashion</option>
+          <option value="home">Home</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tags</label>
+        <div class="chip-group" id="tag-group">
+          <!-- chips injected -->
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price-range">Max Price: <span id="price-label"></span></label>
+        <input id="price-range" type="range" min="0" max="1000" step="10" value="1000"/>
+      </div>
+
+      <div class="field">
+        <label for="rating-min">Minimum Rating</label>
+        <select id="rating-min">
+          <option value="0">Any</option>
+          <option value="3">3★+</option>
+          <option value="4">4★+</option>
+          <option value="4.5">4.5★+</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort-products">Sort by</label>
+        <select id="sort-products">
+          <option value="default">Recommended</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Rating: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <button id="clear-filters" class="btn ghost full">Clear Filters</button>
+    </aside>
+
+    <!-- Products -->
+    <section class="content">
+      <div id="results-top" class="results-bar">
+        <span id="results-count">0 products</span>
+      </div>
+
+      <section id="product-list" class="product-grid"></section>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> ShopEase. All rights reserved.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
